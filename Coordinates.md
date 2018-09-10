@@ -40,6 +40,7 @@ r = exp(x1)
 
 By increasing the value of ```hslope```, grid zones can be concentrated about the midplane where much of the disk physics happens, thereby increasing effective physical resolution without increasing the logical number of zones. 
 
+![mks grid with typical parameters](https://github.com/AFD-Illinois/docs/blob/master/resources/mks.png)
 
 ### More Modified Kerr-Schild (or Funky Modified Kerr-Schild) "mmks"
 
@@ -60,3 +61,5 @@ D = π B^C / ( 2 + 2 / ( 1 + C ) )
 and where ```Dx1 = x1 - startx1``` is the displacement (in mmks) from the left edge of the logical grid.
 
 mmks coordinates decrease grid density in polar regions to effectively decrease the amount of time required to evolve the non-critical physics there.
+
+![mmks grid with typical parameters](https://github.com/AFD-Illinois/docs/blob/master/resources/mmks.png)
