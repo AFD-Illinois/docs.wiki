@@ -49,14 +49,14 @@ In addition to the ```a``` and ```hslope``` of mks coordinates, metric parameter
 ```
 t = x0
 r = exp(x1)
-θ = θg + exp(A Dx1) (θj - θg)
+θ = θg + exp(- A Dx1) (θj - θg)
 Φ = x3
 ```
 where 
 ```
 θg = π x2 + (1 - h)/2 sin(2 π x2)
 θj = D (2 x2 - 1) (1 + ((2 x2 - 1)/B)^C/(1 + C) ) + π / 2
-D = π B^C / ( 2 + 2 / ( 1 + C ) )
+D = π / ( 2 + 2 / ( B^C + C B^C )  )
 ```
 and where ```Dx1 = x1 - startx1``` is the displacement (in mmks) from the left edge of the logical grid.
 
