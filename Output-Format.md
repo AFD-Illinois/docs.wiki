@@ -111,16 +111,16 @@ The contravariant components of the four-current j<sup>a</sup>, calculated accor
             /n_dim    int
 
 # if /header/metric == "mks", then 
-/header/geom/mks/Reh
-                /Rin
-                /Rout
+/header/geom/mks/r_eh
+                /r_in
+                /r_out
                 /a
                 /hslope
 
 # if /header/metric == "mmks", then
-/header/geom/mmks/Reh
-                 /Rin
-                 /Rout
+/header/geom/mmks/r_eh
+                 /r_in
+                 /r_out
                  /a
                  /hslope
                  /mks_smooth
