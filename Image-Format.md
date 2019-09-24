@@ -6,7 +6,9 @@ Images produced by the ```ipole``` code (and similar) are saved in HDF5 "image" 
 In the specification below, we use "double" to mean the 8-byte wide floating-point type, "float" to mean the 4-byte wide floating-point type, "int" to mean the 4-byte wide floating point type, and "string" to mean fixed-size zero-terminated character arrays of size 20. Arrays are indicated by the use of trailing square brackets "[]" where the number of sets of brackets corresponds to the dimension of the array. All numerical values are stored in little-endian format.
 
 [At a glance](#at-a-glance)
+
 [Making an image](#making-an-image)
+
 [Full specification](#full-specification)
 
 ## At a glance
