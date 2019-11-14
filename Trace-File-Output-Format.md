@@ -14,14 +14,14 @@ The recorded variables currently include:
 For example, since there is no rho_I, rho[:, :, :, 0] = 0.  Since in fluid frame rho_U is 0, rho[:, :, :, 2] =0.
 
 * thetae: Electron temperature in units of electron mass
-
 * ne: Electron number density in CGS
+* b: magnetic field in CGS
+* b_k_angle: angle between magnetic field and wavevector in radians
+* nu: fluid-frame frequency in Hz
+* r, th, phi: Spherical KS coordinates of the step location along the geodesic.  Steps progress from camera -> origin
+* X: Code coordinates of the location, usually "Funky" MKS see [Coordinates](https://github.com/AFD-Illinois/docs/wiki/Coordinates)
 
-* Bcon/cov, Ucon/cov: magnetic field and fluid velocity 4-vectors in code units & coordinates (generally "Funky" MKS coordinates, see below for some tools for this).
-
-* X, K: Local position and wavevector, in code units & coordinates (position usually in FMKS, K in FMKS/electron mass units as described in ipole source).
-
-To reconstruct KS coordinates from the output one can use [pyHARM](https://github.com/AFD-Illinois/pyHARM):
+Spherical KS coordinates are included, but if desired, one can reconstruct coordinates from `X` using [pyHARM](https://github.com/AFD-Illinois/pyHARM):
 
 ```python3
 from pyHARM.coordinates import MKS, FMKS
