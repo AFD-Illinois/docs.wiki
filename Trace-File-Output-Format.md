@@ -9,10 +9,9 @@ The trace file outputs a number of variables interpolated/evaluated locally at e
 
 The rest of the arrays have the same first 2 dimensions as nstep, but an additional dimension of MAXNSTEP (usually 10000).  Of this, only the first few values are populated, and the rest are left 0 (that is, var[i,j,:nstep[i,j]] will return all interesting values for a scalar variable var).
 
-The recorded variables currently include:
-* j_inv, alpha_inv, rho_inv: Emission/absorption/rotation coefficients in CGS.  These are 3 arrays, each with a final dimension of 4 corresponding to the Stokes variable I,Q,U,V.
-For example, since there is no rho_I, rho[:, :, :, 0] = 0.  Since in fluid frame rho_U is 0, rho[:, :, :, 2] =0.
+By far the most useful output is the emission, absorption, and rotation coefficients j_inv, alpha_inv, rho_inv.  Note that these are the invariant versions, i.e. j_nu/nu^2, and are output in CGS.  The coefficients are structured in 3 arrays, each with a final dimension of 4 corresponding to the Stokes variable I,Q,U,V.  For example, since there is no rho_I, rho[:, :, :, 0] = 0.  Since in fluid frame rho_U is 0, rho[:, :, :, 2] =0.
 
+`ipole` also records the values used to compute these coefficients:
 * thetae: Electron temperature in units of electron mass
 * ne: Electron number density in CGS
 * b: magnetic field in CGS
