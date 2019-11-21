@@ -42,9 +42,9 @@ By increasing the value of ```hslope```, grid zones can be concentrated about th
 
 ![mks grid with typical parameters](https://github.com/AFD-Illinois/docs/blob/master/resources/mks.png)
 
-### More Modified Kerr-Schild (or Funky Modified Kerr-Schild) "mmks"
+### Funky Modified Kerr-Schild "fmks"
 
-In addition to the ```a``` and ```hslope``` of mks coordinates, metric parameters for mmks include ```mks_smooth```, ```poly_xt```, and ```poly_alpha``` here written as ```A```, ```B```, and ```C``` respectively. Logical mmks coordinates x<sup>μ</sup> = (x<sup>0</sup>,x<sup>1</sup>,x<sup>2</sup>,x<sup>3</sup>) are related to ks coordinates by
+In addition to the ```a``` and ```hslope``` of mks coordinates, metric parameters for fmks include ```mks_smooth```, ```poly_xt```, and ```poly_alpha``` here written as ```A```, ```B```, and ```C``` respectively. Logical fmks coordinates x<sup>μ</sup> = (x<sup>0</sup>,x<sup>1</sup>,x<sup>2</sup>,x<sup>3</sup>) are related to ks coordinates by
 
 ```
 t = x0
@@ -60,6 +60,6 @@ D = π / ( 2 + 2 / ( B^C + C B^C )  )
 ```
 and where ```Dx1 = x1 - startx1``` is the displacement (in mmks) from the left edge of the logical grid.
 
-mmks coordinates decrease grid density in polar regions to effectively decrease the amount of time required to evolve the non-critical physics there.
+fmks coordinates decrease grid density in polar regions to effectively decrease the amount of time required to evolve the non-critical physics there.
 
-![mmks grid with typical parameters](https://github.com/AFD-Illinois/docs/blob/master/resources/mmks.png)
+![fmks grid with typical parameters](https://github.com/AFD-Illinois/docs/blob/master/resources/mmks.png)
