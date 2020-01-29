@@ -61,7 +61,7 @@ The bulk of the fluid data is stored as primitive variables (in code units) in a
 
 so to access the density (rho) of the cell at zone ```i, j, k```, you should do
 
-```/header/prims[i][j][k][0]```
+```/prims[i][j][k][0]```
 
 The contravariant components of the four-current j<sup>a</sup>, calculated according to F<sup>ab</sup><sub>;b</sub> = 4 π j<sup>a</sup>, are stored in a four-dimensional array ```/jcon``` of data type float and should be indexed according to position and then component index ```a``` as
 
