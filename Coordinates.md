@@ -9,8 +9,8 @@ These are the standard coordinates x<sup>a</sup> = (t,r,θ,Φ) used to express t
 ```
 g_00 = -1 + 2 r / Σ
 g_11 = 1 + 2 r / Σ
-g_22 = Σ^2
-g_33 = sin^2(h) ( Σ + a^2 sin^2(θ) (1 + 2 r / Σ) ) 
+g_22 = Σ
+g_33 = sin^2(θ) ( Σ + a^2 sin^2(θ) (1 + 2 r / Σ) ) 
 g_01 = g_10 = 2 r / Σ
 g_03 = g_30 -2 a r sin^2(θ) / Σ
 g_13 = g_31 = - a sin^2(θ) (1 + 2 r / Σ)
@@ -54,7 +54,7 @@ r = exp(x1)
 ```
 where 
 ```
-θg = π x2 + (1 - h)/2 sin(2 π x2)
+θg = π x2 + (1 - hslope)/2 sin(2 π x2)
 θj = D (2 x2 - 1) (1 + ((2 x2 - 1)/B)^C/(1 + C) ) + π / 2
 D = π / ( 2 + 2 / ( B^C + C B^C )  )
 ```
