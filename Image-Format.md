@@ -51,4 +51,17 @@ plt.show()
 
 # Full specification
 
-TODO
+## Header
+
+### Camera parameters:
+
+`ipole` does not compute geodesics all the way from M87 to a camera based on Earth.  Instead, it locates the camera some sufficient distance away `rcam`, and sets the FOV of this camera (`fovx`, `fovy`) to match the desired FOV in microarcseconds from Earth (`fovx_dsource`, `fovy_dsource`).  However, the views produce an image of exactly the same area measured in the plane (`dx`, `dy`).  All these values are recorded for repeatability, but the most useful are nearly always the `_dsource` values, or `dx` and `dy`.
+
+Coordinates of the camera in space are given in Spherical Kerr-Schild coordinates by the values `rcam`, `thetacam`, and `phicam`.  The exact location in native coordinates of the GRMHD dump being imaged are given in `x` as a 4-vector.  The former are likely more useful.  Camera rotation is given by `rotcam`.  The camera is always centered on the BH, that is, the null geodesic with zero angular momentum hits the center of the camera.
+
+* `dx`, `dy`: Camera FOV in M
+* `fovx`, `fovy`: Camera FOV from `rcam`, much larger than FOV from Earth. Measured in *radians*.
+* `fovx_dsource`, `fovy_dsource`: Camera FOV from Earth.  Measured in *micro-arcseconds*
+* `rcam`: Distance of actual camera to source in M
+* `thetacam`, `phicam`: Camera location in KS coordinates.  Values given in *degrees*, and are measured vs the simulation's grid.  For iharm3D, this means that values are measured vs the angular momentum vector of the *accreting material*
+* `xoff`, `yoff`: Camera offset (pan ~= truck) in *pixels*.  Designed for debugging and to create jitter in images to avoid overfitting ML models.
