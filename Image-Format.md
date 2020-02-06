@@ -59,9 +59,10 @@ plt.show()
 
 Coordinates of the camera in space are given in Spherical Kerr-Schild coordinates by the values `rcam`, `thetacam`, and `phicam`.  The exact location in native coordinates of the GRMHD dump being imaged are given in `x` as a 4-vector.  The former are likely more useful.  Camera rotation is given by `rotcam`.  The camera is always centered on the BH, that is, the null geodesic with zero angular momentum hits the center of the camera.
 
-* `dx`, `dy`: Camera FOV in M
+* `dx`, `dy`: Planar size of the camera FOV. Measured in M.
 * `fovx`, `fovy`: Camera FOV from `rcam`, much larger than FOV from Earth. Measured in *radians*.
 * `fovx_dsource`, `fovy_dsource`: Camera FOV from Earth.  Measured in *micro-arcseconds*
 * `rcam`: Distance of actual camera to source in M
 * `thetacam`, `phicam`: Camera location in KS coordinates.  Values given in *degrees*, and are measured vs the simulation's grid.  For iharm3D, this means that values are measured vs the angular momentum vector of the *accreting material*
+* `rotcam`: Camera rotation (roll).  Measured in *degrees*
 * `xoff`, `yoff`: Camera offset (pan ~= truck) in *pixels*.  Designed for debugging and to create jitter in images to avoid overfitting ML models.
