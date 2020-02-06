@@ -51,9 +51,32 @@ plt.show()
 
 # Full specification
 
+## Root values
+
+* `Ftot`: Total flux calculated with polarized transport. Equals sum(`pol`[:,:,0]) * `/header/scale`
+* `Ftot_unpol`: Total flux calcualated with unpolarized transport
+* `Mdot`: Accretion rate of the BH in the image, in CGS
+* `MdotEdd`: Mdot as a fraction of the Eddington accretion rate
+* `pol`: Polarized image, see above
+* `unpol`: Intensity-only image, see above
+* `tau`: Optical depth of each pixel 
+
 ## Header
 
-### Camera parameters:
+### Base parameters ('/header/'):
+
+Some parameters about the image:
+* `dsource`: Distance to source in *cm*
+* `evpa_0`: Convention for measuring the Electric Vector Position Angle.  "N" means the angle is measured East of North.  That is, positive values of the Stokes parameter +Q correspond to vertical linear polarization on the sky, and +U corresponds to polarization 45 degrees East (i.e. counter-clockwise) of +Q.  The "W" convention measures from West corresponding to switching the signs of both Q and U.
+* `freqcgs`: Frequency of observation, in Hz
+* `scale`: Conversion factor between Stokes I in CGS units, as recorded by `ipole`, and Jy/px for plotting and total flux calculations.  See "At a Glance."
+* `t`: Simulation time of the dump file being imaged, measured in M.
+
+And a couple recording the code version:
+* `version`: output version string.  Bumped when ipole would produce significantly different results, or when the output format changes (except recording extra parameters).
+* `githash`: git commit of the code that produced this output.  Useful for reproducibility and as a special-case of last resort
+
+### Camera parameters ('/header/camera/'):
 
 `ipole` does not compute geodesics all the way from M87 to a camera based on Earth.  Instead, it locates the camera some sufficient distance away `rcam`, and sets the FOV of this camera (`fovx`, `fovy`) to match the desired FOV in microarcseconds from Earth (`fovx_dsource`, `fovy_dsource`).  However, the views produce an image of exactly the same area measured in the plane (`dx`, `dy`).  All these values are recorded for repeatability, but the most useful are nearly always the `_dsource` values, or `dx` and `dy`.
 
@@ -66,3 +89,20 @@ Coordinates of the camera in space are given in Spherical Kerr-Schild coordinate
 * `thetacam`, `phicam`: Camera location in KS coordinates.  Values given in *degrees*, and are measured vs the simulation's grid.  For iharm3D, this means that values are measured vs the angular momentum vector of the *accreting material*
 * `rotcam`: Camera rotation (roll).  Measured in *degrees*
 * `xoff`, `yoff`: Camera offset (pan ~= truck) in *pixels*.  Designed for debugging and to create jitter in images to avoid overfitting ML models.
+
+### Electrons ('/header/electrons/'):
+
+Electrons can be simulated with several different models.  `ipole` numbers these and records the number of the model being used in `/electrons/type`.  The models are:
+0. Constant fraction.  Accompanied by `tp_over_te`, the ratio of ion to eletron temperatures
+1. Native electrons.  Electron temperatures are read from GRMHD output
+2. Rhigh model.  Plasma-beta-dependent model as described in Paper V.  Accompanied by `rhigh`, `rlow`, and more recently also `beta_crit`.  The latter two are set to 1 in Paper V and similar models.
+
+### Units ('/header/units/'):
+
+Since GRMHD simulations have no inherent scale, ipole sets scales based on the BH mass and accretion rate when producing images.  It records the scaling factors in '/header/units'.
+* L_unit: M_BH * G / c^2
+* T_unit: L_unit/c
+* M_unit: Density scaling unit, fit to produce correct average flux over a simulation run.  That is, Mdot calculated in code units from the GRMHD dump, multipled by M_unit, is Mdot of the BH being imaged.
+
+## Fluid Header ('/fluid_header/'):
+Header of the GRMHD dump being imaged.  See [that wiki page](https://github.com/AFD-Illinois/docs/wiki/GRMHD-Output-Format) for documentation.
