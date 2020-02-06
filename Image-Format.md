@@ -93,6 +93,7 @@ Coordinates of the camera in space are given in Spherical Kerr-Schild coordinate
 ### Electrons ('/header/electrons/'):
 
 Electrons can be simulated with several different models.  `ipole` numbers these and records the number of the model being used in `/electrons/type`.  The models are:
+
 0. Constant fraction.  Accompanied by `tp_over_te`, the ratio of ion to eletron temperatures
 1. Native electrons.  Electron temperatures are read from GRMHD output
 2. Rhigh model.  Plasma-beta-dependent model as described in Paper V.  Accompanied by `rhigh`, `rlow`, and more recently also `beta_crit`.  The latter two are set to 1 in Paper V and similar models.
