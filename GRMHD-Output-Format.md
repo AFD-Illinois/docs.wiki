@@ -11,6 +11,8 @@ In the specification below, we use "double" to mean the 8-byte wide floating-poi
 
 ## At A Glance
 
+_Just interested in reconstructing four-vector and metric tensor quantities? Check [here](https://github.com/AFD-Illinois/docs/wiki/fmks-and-you)._
+
 The data in our output files can be schematically separated into two parts: header information and fluid-state data. Because many fluid dumps typically correspond to the same fluid simulation, we further divide header information into data that does and does not change over the course of the simulation. Data that is constant over the entire simulation is stored in the ```/header``` group. Other dump-specific information is rooted at the document root ```/```. 
 
 ### Header data
