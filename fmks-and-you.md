@@ -3,7 +3,7 @@ Are you interested in implementing fmks and/or reading the standard afd-fluid-re
 ### dump data comprehension
 The numbers for the following example are drawn from zone i,j,k=11,12,13 of dump 1200 of the MAD a+0.9375 384x192x192 IHARM3D run.
 
-At the this location:
+At this location
 ```
 x1 = 0.3978299442843154
 x2 = 0.06510416666666666
