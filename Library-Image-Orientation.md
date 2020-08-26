@@ -1,6 +1,6 @@
 One of the common questions about image sets made with ipole is the location of the jet and BH spin axis.
 
-When the parameter `rotcam` is 0, as is default, the jet axis will always be North-South.  The camera orientation follows the BH spin axis, which is equivalent to the coordinate Z axis -- that is, the BH spin axis always points North on the image.
+When the parameter `rotcam` is 0, as is default, the jet axis will always be North-South.  The camera orientation follows the coordinate Z axis, which aligns with the BH spin axis -- thus a BH with positive spin will point North, and negative spins South.
 
 For images at low inclination theta < 90 (used for images of negative-spin systems), the "forward" jet is the +Z jet, which appears in the image North.  For images at high inclination (used for positive and zero-spin systems) the "forward" jet is the -Z jet and appears in the image South.  This might be easier to picture with the following animation:
 
