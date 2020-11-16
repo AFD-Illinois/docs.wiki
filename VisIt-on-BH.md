@@ -22,6 +22,8 @@ Opening files
 -------------
 Each `dumps` folder in the library on `bh:/bd3` should have a folder inside it called `xmf`, containing a file for each dump ending in `.xmf`.  These are by far the preferred files to work with in VisIt, as they are geometry-aware, so scalars are plotted in r,th,phi, vectors point the right direction, etc.
 
+You can generate xdmf files from normal HARM output with the script `xdmf_output.py` in this repository. VisIt can plot many different derived variables as well (vector quantities, field strength, etc), using the expressions in `visit-expressions.xml`, also in this repository, which can be loaded in the VisIt UI under `Controls -> Expressions...` by pressing `Load`.
+
 Caveats
 -------
 1. VisIt does *not* save your settings unless you select `Options -> Save Settings`.  Don't ask me why.
