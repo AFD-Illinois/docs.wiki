@@ -43,7 +43,7 @@ unpol = np.copy(hfp['unpol']).transpose((1,0)) * cgsToJy
 hfp.close()
 
 # make plot and show
-ext = [ -fovMuas, fovMuas, -fovMuas, fovMuas ]
+ext = [ -fovMuas/2, fovMuas/2, -fovMuas/2, fovMuas/2 ]
 plt.imshow(unpol, origin='lower', extent=ext)
 plt.show()
 ```
