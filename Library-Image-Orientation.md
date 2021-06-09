@@ -8,4 +8,4 @@ For images at low inclination theta < 90 (used for images of negative-spin syste
 
 Orientations can be verified by plotting the EVPA of each pixel -- in images with heterogeneous EVPA patterns, the forward jet will generally have coherent EVPA, whereas the counterjet will be scrambled.  Following is a demonstration of this, courtesy of Signe Mason.  It adds a plot of EVPA (lower left) to one of traditional intensity similar to the above (upper left).  Also plotted are the linear and circular polarization fractions.  Coherent EVPA is clearly visible in the north as the camera backs away from the positive Z axis, then appears in the south as it nears -Z.
 
-![](https://github.com/AFD-Illinois/docs/blob/master/resources/output_vmax0003_lnIfixed.mp4)
+![](https://github.com/AFD-Illinois/docs/blob/master/resources/output_vmax0003_lnIfixed.gif)
