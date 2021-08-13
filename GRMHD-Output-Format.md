@@ -1,4 +1,4 @@
-HDF5 Fluid Output Format (v3.5)
+HDF5 Fluid Output Format (v3.7)
 -----
 
 Fluid simulation output data are saved in HDF5 "dump" files according to the format specified on this page. This unified format is meant to enable interoperability between the various hydro+ and radiative transfer codes we provide.
@@ -64,6 +64,8 @@ The bulk of the fluid data is stored as primitive variables (in code units) in a
 so to access the density (rho) of the cell at zone ```i, j, k```, you should do
 
 ```/prims[i][j][k][0]```
+
+Any indices `7 < i < NVAR` correspond to extra variables moving passively with the fluid.  Currently in `iharm3d` these are all entropy values, first for the total fluid (`k_tot = /prims[i][j][k][8]`) and then for electrons, under different heating models.  These are ordered `KEL0`, `KEL1`, `KEL2`, `KEL3` where KEL# stands for electron entropy and 0, 1, 2, 3 => `KAWAZURA`, `WERNER`, `ROWAN`, `SHARMA` respectively.  See `iharm3d` source file `electrons.c` for details.
 
 The contravariant components of the four-current j<sup>a</sup>, calculated according to F<sup>ab</sup><sub>;b</sub> = 4 π j<sup>a</sup>, are stored in a four-dimensional array ```/jcon``` of data type float and should be indexed according to position and then component index ```a``` as
 
