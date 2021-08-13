@@ -65,7 +65,7 @@ so to access the density (rho) of the cell at zone ```i, j, k```, you should do
 
 ```/prims[i][j][k][0]```
 
-Any indices `7 < i < NVAR` correspond to extra variables moving passively with the fluid.  Currently in `iharm3d` these are all entropy values, first for the total fluid (`k_tot = /prims[i][j][k][8]`) and then for electrons, under different heating models.  These are ordered `KEL0`, `KEL1`, `KEL2`, `KEL3` where KEL# stands for electron entropy and 0, 1, 2, 3 => `KAWAZURA`, `WERNER`, `ROWAN`, `SHARMA` respectively.  See `iharm3d` source file `electrons.c` for details.
+Any indices `7 < i < NVAR` correspond to extra variables moving passively with the fluid.  Currently in `iharm3d` these are all entropy values, first for the total fluid (`k_tot = /prims[i][j][k][8]`) and then for electrons, under different heating models.  These are written at index 9, 10, 11, 12 as `KEL0`, `KEL1`, `KEL2`, `KEL3` correspond to `KAWAZURA`, `WERNER`, `ROWAN`, and `SHARMA` respectively.  See `iharm3d` source file `electrons.c` for details.  Note that the electron ordering is *changed* from v3.5 & 3.6, which placed a single electron entropy KEL at index 8 and KTOT at index 9.
 
 The contravariant components of the four-current j<sup>a</sup>, calculated according to F<sup>ab</sup><sub>;b</sub> = 4 π j<sup>a</sup>, are stored in a four-dimensional array ```/jcon``` of data type float and should be indexed according to position and then component index ```a``` as
 
