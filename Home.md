@@ -12,11 +12,4 @@ codes
 -----
 * [ipole](https://github.com/AFD-Illinois/docs/wiki/ipole,-radiative-transfer,-and-you) — a polarized GRRT code that can be used to produce simulated images from GRMHD fluid data. [original paper](https://ui.adsabs.harvard.edu/abs/2018ascl.soft04002M/abstract).
 * iharm3d (documentation forthcoming) — a second-order explicit shock-capturing scheme for GRMHD simulation in station spacetimes. [original paper](https://ui.adsabs.harvard.edu/abs/2003ApJ...589..444G/abstract).
-
-
-
-
-
-
-
-
+* [KHARMA](https://github.com/AFD-Illinois/kharma/wiki), fast HARM implementation for GPUs and CPUs, with AMR tooling.
